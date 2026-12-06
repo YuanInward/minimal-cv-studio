@@ -2,6 +2,9 @@
 
 > 极简单栏双语简历生成器 · Minimalist Single-Column Bilingual CV Generator
 
+**🌐 在线立即使用 / Live Demo**：[https://yuaninward.github.io/minimal-cv-studio/](https://yuaninward.github.io/minimal-cv-studio/)
+（无需登录或安装，数据仅保存在访问者本地浏览器 `localStorage`，安全且互不干扰）
+
 一款**零构建依赖、纯前端离线可用**的极简简历制作网页工具。内置 **5 套 100% ATS 友好的纯单栏简约模版**，支持左侧结构化实时编辑与右侧 A4 纸张所见即所得预览，并可通过浏览器原生矢量打印导出超高清、文字可选中的专业 PDF 简历。
 
 ---
@@ -32,7 +35,8 @@
 ## 快速开始 / Quick Start
 
 ### 方式一：在线使用（GitHub Pages）
-部署完成后直接打开本仓库对应的 GitHub Pages 链接即可使用，数据全部保存在你的本地浏览器中，隐私安全不上传服务器。
+直接打开在线链接即可开始制作和导出简历：[https://yuaninward.github.io/minimal-cv-studio/](https://yuaninward.github.io/minimal-cv-studio/)
+所有简历数据均保存在访问者本地浏览器中，隐私安全、多人同时访问互不干扰。
 
 ### 方式二：本地离线运行
 无需安装 Node.js 或任何构建工具：

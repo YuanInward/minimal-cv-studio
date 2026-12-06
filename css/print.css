@@ -1,0 +1,89 @@
+/* =========================================================
+   Minimal CV Studio — Vector PDF Print Stylesheet (A4)
+   ========================================================= */
+
+@page {
+  size: A4 portrait;
+  margin: 11mm 14mm;
+}
+
+@media print {
+  html,
+  body {
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide all studio workbench chrome */
+  .app-topbar,
+  .editor-pane,
+  .preview-toolbar,
+  .page-break-layer,
+  .page-break-marker,
+  .modal-backdrop,
+  .toast-container,
+  #mmRuler {
+    display: none !important;
+  }
+
+  /* Flatten layout containers so multi-page pagination flows cleanly */
+  .app-shell,
+  .workspace,
+  .preview-pane,
+  .preview-stage,
+  .cv-scale-outer,
+  .cv-scale-wrapper {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    background: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Sheet takes full printable width inside @page margins */
+  .cv-sheet {
+    width: 100% !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .cv-sheet * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Prevent orphaned headings and split entries */
+  .cv-section-header {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .cv-entry,
+  .cv-skill-row,
+  .cv-award-row,
+  .cv-header {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

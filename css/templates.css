@@ -1,0 +1,732 @@
+/* =========================================================
+   Minimal CV Studio — A4 Sheet & 5 Single-Column Templates
+   Strictly scoped inside .cv-sheet
+   ========================================================= */
+
+.cv-sheet {
+  --cv-accent: #1e3a8a;
+  --cv-accent-soft: rgba(30, 58, 138, 0.07);
+  --cv-accent-border: rgba(30, 58, 138, 0.26);
+  --cv-text: #111827;
+  --cv-text-secondary: #374151;
+  --cv-text-muted: #52525b;
+  --cv-rule: #d1d5db;
+
+  /* Default Standard Density */
+  --cv-pad-y: 12mm;
+  --cv-pad-x: 14.5mm;
+  --cv-font-size: 9.7pt;
+  --cv-line-height: 1.46;
+  --cv-section-gap: 11px;
+  --cv-entry-gap: 8px;
+  --cv-bullet-gap: 2.5px;
+
+  width: 210mm;
+  min-height: 297mm;
+  box-sizing: border-box;
+  padding: var(--cv-pad-y) var(--cv-pad-x);
+  background: #ffffff;
+  color: var(--cv-text);
+  box-shadow: var(--ui-shadow-paper);
+  border-radius: 2px;
+  position: relative;
+  font-size: var(--cv-font-size);
+  line-height: var(--cv-line-height);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Font Presets */
+.cv-sheet.font-sans {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.cv-sheet.font-serif {
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, "Times New Roman", Times, serif;
+}
+
+/* Density Presets */
+.cv-sheet.density-compact {
+  --cv-pad-y: 9.5mm;
+  --cv-pad-x: 13mm;
+  --cv-font-size: 9.1pt;
+  --cv-line-height: 1.37;
+  --cv-section-gap: 8px;
+  --cv-entry-gap: 5.5px;
+  --cv-bullet-gap: 1.5px;
+}
+
+.cv-sheet.density-standard {
+  --cv-pad-y: 12mm;
+  --cv-pad-x: 14.5mm;
+  --cv-font-size: 9.7pt;
+  --cv-line-height: 1.46;
+  --cv-section-gap: 11px;
+  --cv-entry-gap: 8px;
+  --cv-bullet-gap: 2.5px;
+}
+
+.cv-sheet.density-relaxed {
+  --cv-pad-y: 14.5mm;
+  --cv-pad-x: 16.5mm;
+  --cv-font-size: 10.3pt;
+  --cv-line-height: 1.56;
+  --cv-section-gap: 15px;
+  --cv-entry-gap: 11px;
+  --cv-bullet-gap: 3.5px;
+}
+
+/* Base Elements inside CV Sheet */
+.cv-sheet h1,
+.cv-sheet h2,
+.cv-sheet h3,
+.cv-sheet p,
+.cv-sheet ul {
+  margin: 0;
+  padding: 0;
+}
+
+.cv-sheet strong {
+  font-weight: 700;
+  color: #09090b;
+}
+
+.cv-sheet a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Avatar Common */
+.cv-avatar-box {
+  width: 66px;
+  height: 86px;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  flex-shrink: 0;
+  background: #f8fafc;
+}
+
+.cv-avatar-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Common Header Elements */
+.cv-name {
+  font-size: 20pt;
+  font-weight: 700;
+  line-height: 1.18;
+  color: #09090b;
+  letter-spacing: -0.01em;
+}
+
+.cv-role {
+  font-size: 10.6pt;
+  font-weight: 500;
+  color: var(--cv-accent);
+  margin-top: 3px;
+}
+
+.cv-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 6px;
+  font-size: 8.9pt;
+  color: var(--cv-text-secondary);
+}
+
+.cv-contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cv-contact-icon {
+  width: 11px;
+  height: 11px;
+  color: var(--cv-accent);
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.cv-contact-sep {
+  color: #9ca3af;
+  margin: 0 2px;
+  user-select: none;
+}
+
+/* Common Body & Section Structure */
+.cv-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cv-section-gap);
+  margin-top: var(--cv-section-gap);
+}
+
+.cv-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.cv-section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.cv-section-title {
+  font-size: 10.6pt;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--cv-text);
+  letter-spacing: 0.02em;
+}
+
+.cv-summary-text {
+  color: var(--cv-text-secondary);
+  text-align: justify;
+}
+
+.cv-entries {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cv-entry-gap);
+}
+
+.cv-entry {
+  display: flex;
+  flex-direction: column;
+}
+
+.cv-entry-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cv-entry-primary {
+  font-weight: 700;
+  font-size: 10pt;
+  color: #09090b;
+}
+
+.cv-entry-inline-sep {
+  margin: 0 5px;
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+.cv-entry-sub-inline {
+  font-weight: 500;
+  color: var(--cv-text-secondary);
+  font-size: 9.5pt;
+}
+
+.cv-entry-date {
+  font-size: 8.9pt;
+  color: var(--cv-text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.cv-entry-subrow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 1px;
+  font-size: 9.2pt;
+  color: var(--cv-text-secondary);
+}
+
+.cv-entry-subtitle {
+  font-weight: 500;
+}
+
+.cv-entry-meta {
+  font-size: 8.8pt;
+  color: var(--cv-text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Bullets */
+.cv-bullets {
+  list-style: none;
+  margin-top: 3.5px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cv-bullet-gap);
+}
+
+.cv-bullet-item {
+  position: relative;
+  padding-left: 12px;
+  color: var(--cv-text-secondary);
+}
+
+.cv-bullet-item::before {
+  content: "•";
+  position: absolute;
+  left: 1px;
+  top: 0;
+  color: var(--cv-accent);
+  font-weight: 700;
+}
+
+/* Skills List (Structured Category + Details, 100% ATS friendly) */
+.cv-skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5px;
+}
+
+.cv-skill-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--cv-text-secondary);
+}
+
+.cv-skill-cat {
+  font-weight: 700;
+  color: #09090b;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cv-skill-details {
+  flex: 1;
+}
+
+/* Awards Compact List */
+.cv-awards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5px;
+}
+
+.cv-award-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cv-award-main {
+  color: var(--cv-text-secondary);
+}
+
+.cv-award-title {
+  font-weight: 600;
+  color: #09090b;
+}
+
+.cv-award-issuer {
+  color: var(--cv-text-muted);
+}
+
+/* =========================================================
+   TEMPLATE 1: Classic Academic / LaTeX (.tpl-classic)
+   Centered header, crisp full-width solid bottom rule,
+   classic high-density academic / IB proportions
+   ========================================================= */
+
+.cv-sheet.tpl-classic .cv-header {
+  position: relative;
+  text-align: center;
+  padding-bottom: 6px;
+}
+
+.cv-sheet.tpl-classic .cv-header.has-avatar {
+  padding-right: 78px;
+  padding-left: 78px;
+  min-height: 86px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.cv-sheet.tpl-classic .cv-header.has-avatar .cv-avatar-box {
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.cv-sheet.tpl-classic .cv-name {
+  font-size: 20.5pt;
+  letter-spacing: 0.03em;
+}
+
+.cv-sheet.tpl-classic .cv-role {
+  font-size: 10pt;
+  color: var(--cv-text-secondary);
+  margin-top: 2px;
+}
+
+.cv-sheet.tpl-classic .cv-contacts {
+  justify-content: center;
+  gap: 3px 0;
+  margin-top: 5px;
+}
+
+.cv-sheet.tpl-classic .cv-contact-icon {
+  display: none;
+}
+
+.cv-sheet.tpl-classic .cv-section-header {
+  border-bottom: 1.1px solid var(--cv-accent);
+  padding-bottom: 2.5px;
+  margin-bottom: 5.5px;
+}
+
+.cv-sheet.tpl-classic .cv-section-title {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 10.2pt;
+  color: var(--cv-accent);
+}
+
+.cv-sheet.tpl-classic .cv-entry-subtitle {
+  font-style: italic;
+}
+
+.cv-sheet.tpl-classic .cv-bullet-item::before {
+  color: #374151;
+}
+
+/* =========================================================
+   TEMPLATE 2: Modern Tech (.tpl-modern)
+   Left-aligned display name, accent role pill/subtitle,
+   SVG icons in contacts, accent section title + dual rule
+   ========================================================= */
+
+.cv-sheet.tpl-modern .cv-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid #e5e7eb;
+}
+
+.cv-sheet.tpl-modern .cv-header-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.cv-sheet.tpl-modern .cv-name-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.cv-sheet.tpl-modern .cv-name {
+  font-size: 21pt;
+  color: #09090b;
+}
+
+.cv-sheet.tpl-modern .cv-role {
+  margin-top: 0;
+  font-size: 10.8pt;
+  font-weight: 600;
+  color: var(--cv-accent);
+}
+
+.cv-sheet.tpl-modern .cv-contacts {
+  margin-top: 7px;
+  gap: 4px 14px;
+}
+
+.cv-sheet.tpl-modern .cv-contact-sep {
+  display: none;
+}
+
+.cv-sheet.tpl-modern .cv-avatar-box {
+  border-radius: 6px;
+}
+
+.cv-sheet.tpl-modern .cv-section-header {
+  position: relative;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 6px;
+}
+
+.cv-sheet.tpl-modern .cv-section-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 34px;
+  height: 2px;
+  background: var(--cv-accent);
+}
+
+.cv-sheet.tpl-modern .cv-section-title {
+  color: var(--cv-accent);
+  font-size: 10.6pt;
+  letter-spacing: 0.02em;
+}
+
+.cv-sheet.tpl-modern .cv-entry-date {
+  color: var(--cv-accent);
+  font-weight: 500;
+  opacity: 0.88;
+}
+
+/* =========================================================
+   TEMPLATE 3: Soft Ribbon (.tpl-ribbon)
+   Full-width soft-tinted section bars with left accent bar,
+   optimized for fast HR scanning
+   ========================================================= */
+
+.cv-sheet.tpl-ribbon .cv-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 8px;
+}
+
+.cv-sheet.tpl-ribbon .cv-header-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.cv-sheet.tpl-ribbon .cv-name {
+  font-size: 20pt;
+}
+
+.cv-sheet.tpl-ribbon .cv-role {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 1.5px 8px;
+  border-radius: 3px;
+  background: var(--cv-accent-soft);
+  color: var(--cv-accent);
+  font-size: 9.4pt;
+  font-weight: 600;
+}
+
+.cv-sheet.tpl-ribbon .cv-contacts {
+  margin-top: 7px;
+  gap: 4px 12px;
+}
+
+.cv-sheet.tpl-ribbon .cv-contact-sep {
+  display: none;
+}
+
+.cv-sheet.tpl-ribbon .cv-section-header {
+  background: var(--cv-accent-soft);
+  border-left: 3.5px solid var(--cv-accent);
+  padding: 3.5px 10px;
+  border-radius: 0 3px 3px 0;
+  margin-bottom: 6.5px;
+}
+
+.cv-sheet.tpl-ribbon .cv-section-title {
+  color: var(--cv-accent);
+  font-size: 10.2pt;
+  font-weight: 700;
+}
+
+.cv-sheet.tpl-ribbon .cv-entry-primary {
+  font-size: 9.9pt;
+}
+
+.cv-sheet.tpl-ribbon .cv-skill-cat {
+  color: var(--cv-accent);
+}
+
+/* =========================================================
+   TEMPLATE 4: Minimal Accent Line (.tpl-accent)
+   Header with vertical accent bar, section headers with
+   accent marker + extending hairline rule, subtle vertical
+   timeline guide on experience/project bullet lists
+   ========================================================= */
+
+.cv-sheet.tpl-accent .cv-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--cv-accent);
+  padding-top: 1px;
+  padding-bottom: 2px;
+}
+
+.cv-sheet.tpl-accent .cv-header-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.cv-sheet.tpl-accent .cv-name {
+  font-size: 20.5pt;
+}
+
+.cv-sheet.tpl-accent .cv-role {
+  color: var(--cv-text-secondary);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.cv-sheet.tpl-accent .cv-contacts {
+  margin-top: 6px;
+  gap: 3px 12px;
+}
+
+.cv-sheet.tpl-accent .cv-contact-sep {
+  display: none;
+}
+
+.cv-sheet.tpl-accent .cv-section-header {
+  gap: 8px;
+  margin-bottom: 6.5px;
+}
+
+.cv-sheet.tpl-accent .cv-section-header::before {
+  content: "";
+  width: 3.5px;
+  height: 13px;
+  border-radius: 2px;
+  background: var(--cv-accent);
+  flex-shrink: 0;
+}
+
+.cv-sheet.tpl-accent .cv-section-header::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e5e7eb;
+}
+
+.cv-sheet.tpl-accent .cv-section-title {
+  color: #09090b;
+  font-size: 10.4pt;
+  white-space: nowrap;
+}
+
+.cv-sheet.tpl-accent .cv-bullets {
+  margin-left: 3px;
+  padding-left: 11px;
+  border-left: 1.5px solid var(--cv-accent-border);
+}
+
+.cv-sheet.tpl-accent .cv-bullet-item {
+  padding-left: 9px;
+}
+
+.cv-sheet.tpl-accent .cv-bullet-item::before {
+  content: "–";
+  left: -1px;
+  color: var(--cv-accent);
+  font-weight: 600;
+}
+
+/* =========================================================
+   TEMPLATE 5: Editorial Minimal (.tpl-editorial)
+   Architectural split header (name/role left, stacked
+   contacts right), top-bordered tracked-out section labels,
+   refined publication whitespace
+   ========================================================= */
+
+.cv-sheet.tpl-editorial .cv-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 11px;
+  border-bottom: 1.5px solid #111827;
+}
+
+.cv-sheet.tpl-editorial .cv-header-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.cv-sheet.tpl-editorial .cv-name {
+  font-size: 22pt;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.cv-sheet.tpl-editorial .cv-role {
+  margin-top: 4px;
+  font-size: 9.8pt;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--cv-accent);
+}
+
+.cv-sheet.tpl-editorial .cv-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.cv-sheet.tpl-editorial .cv-contacts {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  margin-top: 0;
+  font-size: 8.6pt;
+  color: var(--cv-text-muted);
+}
+
+.cv-sheet.tpl-editorial .cv-contact-icon,
+.cv-sheet.tpl-editorial .cv-contact-sep {
+  display: none;
+}
+
+.cv-sheet.tpl-editorial .cv-section {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 7px;
+}
+
+.cv-sheet.tpl-editorial .cv-section:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.cv-sheet.tpl-editorial .cv-section-header {
+  margin-bottom: 5.5px;
+}
+
+.cv-sheet.tpl-editorial .cv-section-title {
+  font-size: 9.2pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cv-accent);
+}
+
+.cv-sheet.tpl-editorial .cv-entry-primary {
+  font-size: 10pt;
+}
+
+.cv-sheet.tpl-editorial .cv-entry-date {
+  font-size: 8.6pt;
+  letter-spacing: 0.02em;
+}
+
+.cv-sheet.tpl-editorial .cv-bullet-item::before {
+  content: "▪";
+  font-size: 7pt;
+  top: 1px;
+  color: var(--cv-accent);
+  opacity: 0.75;
+}
